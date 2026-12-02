@@ -1,0 +1,66 @@
+Task 1: Created GitHub repository
+Steps: Signed in to GitHub, created repository, added README
+Settings or values used: Email address
+Problems and fixes: None
+Result: GitHub repository successfully created
+
+Task 2: Created text files for API keys
+Steps: Created a text file api_keys.txt for API keys on my computer and saved each key in a line along with account ID for cloudflare
+Settings or Values used: None
+Problems and fixes: None
+Result: All API keys and Cloudflare Account ID stored in a single text file
+
+Task 3: Fetched Groq API
+Steps: Created a Groq account and generated and copied API key, pasted it into the text file api_keys.txt
+Settings or values used: Groq API key
+Problems and fixes: None
+Result: Groq API key fetched and added to the text file
+
+
+Task 4: Fetched Pinecone API
+Steps: Created a Pinecone account and generated and copied API key, pasted it into the text file api_keys.txt
+Settings or values used: Pinecone API Key
+Problems and fixes: None
+Result: Pinecone API key fetched and added to the text file
+
+Task 5: Fetched Cloudflare Account ID and API token
+Steps: Created a Cloudflare account and copied Account ID. Then used Workers AI to generate an API token, copy it and paste both into api_keys.txt
+Settings or values used: Cloudflare account ID and API token
+Problems and fixes: None
+Result: Cloudflare account ID and API token fetched and added to text file
+
+Task 6: Opened the notebook and set up connections
+Steps: Opened Google Colab and copied the provided notebook. Replaced all API keys, tokens, and account ID spaces with my items stored in the text file
+Settings or values used: API keys and Account ID
+Problems and fixes: None
+Result: Notebook now using the API keys and Account ID I provided
+
+Task 7: Passed the PDF and created the embeddings
+Steps: Downloaded the book provided in the assignment and uploaded to Step 1 in the Colab Notebook
+Settings or values used: None
+Problems and fixes: None
+Result: Book successfully uploaded for the model to chunk
+
+Task 8: Wrote my system prompt
+Steps: Wrote my prompt according to the four guidelines of a good prompt and told the model to give to the point answers in paragraph form
+Settings or values used: None
+Problems and fixes: None
+Result: The notebook now contains a prompt for the model to follow each time it is asked a question about the book
+
+Task 9: Created three indexes with different chunk settings
+Steps: Used Setup A, B, and C and used the notebook to create these three indexes
+Settings or values used: Chunk sizes 200, 500, 1000. Chunk overlap 20, 50, 100
+Problems and fixes: Wasn't able to initially figure out how to create new indexes but eventually worked through it on my own
+Result: Three indexes created on Pinecone that'll be used for the model
+
+Task 10: Tested all three indexes with the same question
+Steps: Edited Code cells to have different chunk sizes and overlaps and use the respective indexes so the question can be asked to each index one by one
+Settings or values used: Question was "Difference between machine learning and deep learning
+Problems and fixes: Error 504 Gateway error, the model won't run. Ran it locally first then used a new Cloudflare account and it worked
+Result: The first index worked perfectly answering precisely but the other two claimed that this content was nowhere to be found on the book provided
+
+Task 11: Cleaned up notebook
+Steps: Removed all account IDs and APIs from the notebook
+Settings or values used: None
+Problems and fixes: None
+Result: A safe and presentable version of the notebook

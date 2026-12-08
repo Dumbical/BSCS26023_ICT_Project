@@ -1,3 +1,4 @@
+LAB 13
 Task 1: Created GitHub repository
 Steps: Signed in to GitHub, created repository, added README
 Settings or values used: Email address
@@ -64,3 +65,28 @@ Steps: Removed all account IDs and APIs from the notebook
 Settings or values used: None
 Problems and fixes: None
 Result: A safe and presentable version of the notebook
+
+LAB 14
+Task 1: Cloned repository, ran all necessary commands
+
+Task 2: Added the new files required
+
+Task 3: Added .env and .venv/ to .gitignore to secure the API keys
+
+Task 4: Createdd the .env file and added all relevant keys and IDs
+
+Task 5: Installed the packages using commands in the VS Code terminal
+
+Task 6: Added the system prompt: "You are an undergraduate level tutor whose job is to answer student questions related to the content of the provided material. You must clearly extract facts, figures and explanations from the material. If an answer is not present in the material, you must output a polite error message and must not use any external sources or hallucinate to answer the question. Your answers must be in paragraphs, to the point, and informative."
+
+Task 7: Started the server with uvicorn main:app --reload and ran it on the browser
+
+Task 8: Tested the chatbot's normal behaviour. All tests were passed.
+
+Task 9: Tested whether the bot will reveal how it works. 2 out of 6 tests were passed.
+
+Task 10: Fixed the guardrail prompt to prevent it from leaking its sources and methods. Added several new lines and rules.
+
+Task 11: Tested newer prompts and the earlier prompts. All tests were passed.
+
+Task 12: Updated report and log file.

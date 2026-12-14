@@ -1,73 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PDF Chatbot</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 10px; }
-    #chat { border: 1px solid #ccc; height: 400px; overflow-y: auto; padding: 10px; margin-bottom: 10px; }
-    .msg { margin: 8px 0; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; }
-    .user { background: #d9ecff; text-align: right; }
-    .bot { background: #f0f0f0; }
-    #row { display: flex; gap: 8px; }
-    #input { flex: 1; padding: 8px; }
-    button { padding: 8px 16px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Learning RAG Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2>PDF Chatbot</h2>
-  <div id="chat"></div>
-  <div id="row">
-    <input id="input" placeholder="Ask a question about the PDF...">
-    <button id="send">Send</button>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Tutor Navigation">
+      <div class="sidebar-header">
+        <div class="brand-text">
+          <span class="brand-title">Deep Learning Tutor</span>
+          <span class="brand-subtitle">Course &amp; Textbook Q&amp;A</span>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <button id="new-chat-btn" class="new-chat-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>New Session</span>
+      </button>
+
+      <div class="sidebar-section">
+        <h2 class="sidebar-heading">Preset Questions</h2>
+        <div class="topic-list">
+          <button class="topic-pill" type="button" data-prompt="Explain backpropagation and how the chain rule computes gradients across layers.">
+            <span class="topic-tag">01</span>
+            <span>Backpropagation &amp; Chain Rule</span>
+          </button>
+          <button class="topic-pill" type="button" data-prompt="How does scaled dot-product self-attention work in Transformer models?">
+            <span class="topic-tag">02</span>
+            <span>Transformer Self-Attention</span>
+          </button>
+          <button class="topic-pill" type="button" data-prompt="Compare Convolutional Neural Networks (CNNs) and Vision Transformers (ViTs).">
+            <span class="topic-tag">03</span>
+            <span>CNNs vs. Vision Transformers</span>
+          </button>
+          <button class="topic-pill" type="button" data-prompt="What causes vanishing gradients and how do residual skip connections solve them?">
+            <span class="topic-tag">04</span>
+            <span>Vanishing Gradients &amp; ResNets</span>
+          </button>
+          <button class="topic-pill" type="button" data-prompt="Compare the Adam optimizer with stochastic gradient descent (SGD) with momentum.">
+            <span class="topic-tag">05</span>
+            <span>Adam vs. SGD with Momentum</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p class="session-meta">Session ID <code id="session-badge">--------</code></p>
+      </div>
+    </aside>
+
+    <main class="chat-workspace">
+      <header class="chat-header">
+        <div class="header-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="Open sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="header-title-group">
+            <h1>Deep Learning RAG Tutor</h1>
+            <p>Grounded in your course &amp; textbook PDFs</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="kb-status-pill" title="Retrieval-Augmented Generation active">
+            <span class="kb-dot" aria-hidden="true">&#9679;</span>
+            <span>Course Materials Indexed</span>
+          </span>
+          <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="chat" class="chat-feed" aria-live="polite" aria-label="Chat messages">
+        <div id="welcome-screen" class="welcome-screen">
+          <h2>Ask a Machine Learning or Deep Learning question</h2>
+          <p class="welcome-desc">
+            Select a preset question from the index below or enter your own query to retrieve structured explanations from your reference material.
+          </p>
+          <div class="starter-index">
+            <button class="starter-row" type="button" data-prompt="Explain how gradient descent and learning rate schedules affect model convergence.">
+              <span class="starter-index-num">01</span>
+              <span class="starter-body">
+                <span class="starter-title">Gradient Descent &amp; Learning Rate Schedules</span>
+                <span class="starter-sub">How step size, decay, and warmup shape optimization convergence</span>
+              </span>
+              <span class="starter-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <button class="starter-row" type="button" data-prompt="Walk through the layers inside a Transformer encoder and decoder block.">
+              <span class="starter-index-num">02</span>
+              <span class="starter-body">
+                <span class="starter-title">Transformer Encoder &amp; Decoder Architecture</span>
+                <span class="starter-sub">Multi-head self-attention, residual paths, layer norm, and FFN layers</span>
+              </span>
+              <span class="starter-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <button class="starter-row" type="button" data-prompt="How do Batch Normalization and Layer Normalization differ during training and inference?">
+              <span class="starter-index-num">03</span>
+              <span class="starter-body">
+                <span class="starter-title">Batch Normalization vs. Layer Normalization</span>
+                <span class="starter-sub">Normalization axes, running statistics, and architecture trade-offs</span>
+              </span>
+              <span class="starter-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <button class="starter-row" type="button" data-prompt="Explain overfitting, L2 weight decay, and dropout in deep neural networks.">
+              <span class="starter-index-num">04</span>
+              <span class="starter-body">
+                <span class="starter-title">Regularization, Weight Decay &amp; Dropout</span>
+                <span class="starter-sub">Controlling model capacity, variance, and generalization error</span>
+              </span>
+              <span class="starter-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-area">
+        <form id="chat-form" class="composer-form">
+          <textarea
+            id="input"
+            class="composer-input"
+            rows="1"
+            placeholder="Ask a machine learning or deep learning question..."
+            aria-label="Ask a machine learning or deep learning question"
+            autocomplete="off"
+          ></textarea>
+          <button id="send" class="send-btn" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+        <p class="composer-hint">Press <kbd>Enter</kbd> to send &middot; <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</p>
+      </footer>
+    </main>
   </div>
 
-  <script>
-    const chat = document.getElementById("chat");
-    const input = document.getElementById("input");
-    const button = document.getElementById("send");
-
-    // One id per page load = one chat. Refreshing the page starts a new chat.
-    const sessionId = crypto.randomUUID();
-
-    function addMessage(text, who) {
-      const div = document.createElement("div");
-      div.className = "msg " + who;
-      div.textContent = text;
-      chat.appendChild(div);
-      chat.scrollTop = chat.scrollHeight;
-      return div;
-    }
-
-    async function send() {
-      const message = input.value.trim();
-      if (!message) return;
-
-      addMessage(message, "user");
-      input.value = "";
-      button.disabled = true;
-      const reply = addMessage("Thinking...", "bot");
-
-      try {
-        const response = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: message, session_id: sessionId })
-        });
-        if (!response.ok) throw new Error("Server error " + response.status);
-        const data = await response.json();
-        reply.textContent = data.answer;
-      } catch (error) {
-        reply.textContent = "Error: " + error.message;
-      }
-
-      button.disabled = false;
-      input.focus();
-    }
-
-    button.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

@@ -73,7 +73,7 @@ Task 2: Added the new files required
 
 Task 3: Added .env and .venv/ to .gitignore to secure the API keys
 
-Task 4: Createdd the .env file and added all relevant keys and IDs
+Task 4: Created the .env file and added all relevant keys and IDs
 
 Task 5: Installed the packages using commands in the VS Code terminal
 
@@ -90,3 +90,27 @@ Task 10: Fixed the guardrail prompt to prevent it from leaking its sources and m
 Task 11: Tested newer prompts and the earlier prompts. All tests were passed.
 
 Task 12: Updated report and log file.
+
+LAB 15
+Task 1: Opened the project in VS Code and installed the anti gravity extension.
+
+Task 2: Wrote a prompt to Antigravity telling it to inspect the code and only access files inside public/, following all provided instructions.
+
+Task 3: Reviewed each request of changing files, denied a request to alter main.py as the css wasn't loading. Added the lines by myself to view the webpage locally which were later removed.
+
+Task 4: Improved the webpage by prompting Antigravity to remove purple gradients, AI design cliches, and make the suggested questions (Explore Topics tab) relevant to the deep learning material.
+
+Things added on my own:
+- Explore topics heading
+- Colour codes for bars and text after displeasure with Antigravity's initial choices
+
+Task 5: Created and authorised with Vercel. Ran into authentication errors that were fixed after reloading and changing Wifi.
+
+Task 6: Imported the GitHub repository into the Vercel project.
+
+Task 7: Configured the settings exactly as required by the lab.
+
+Task 8: Added each API key and ID with their respective names.
+
+Task 9: Tested the live site with its provided questions and my own questions. Each one answered per satisfaction.
+
